@@ -1,0 +1,39 @@
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<div class="viewer-container" style="width: 100%; max-width: 800px; margin: auto; text-align: center;">
+  <iframe id="api-frame"
+          style="width: 100%; height: 500px; border: none; border-radius: 10px;"
+          allow="autoplay; fullscreen; vr">
+  </iframe>
+  <div class="label" style="margin-top: 10px; font-weight: bold; font-size: 20px;">
+    STV-380
+  </div>
+  <div class="description" style="text-align: left; margin-top: 10px; font-size: 14px; line-height: 1.5;">
+    <p><strong>STV-380 (Súng Trường Việt Nam)</strong> là súng trường tấn công hiện đại do Việt Nam tự thiết kế và sản xuất tại Nhà máy Z111, dựa trên nền tảng Galil ACE. Súng dùng đạn <strong>7,62×39 mm</strong>, tương thích băng đạn AK, với nòng dài 380 mm.</p>
+    <ul>
+      <li><strong>Chiều dài:</strong> 900 mm (gập báng: 600 mm)</li>
+      <li><strong>Trọng lượng:</strong> ~3,6 kg (rỗng), ~4,1 kg (đầy đạn)</li>
+      <li><strong>Tốc độ bắn:</strong> 700–950 viên/phút</li>
+      <li><strong>Tầm hiệu quả:</strong> khoảng 300 m</li>
+      <li><strong>Tốc độ đầu đạn:</strong> 700–715 m/s</li>
+      <li><strong>Đặc điểm:</strong> Có ray Picatinny để gắn phụ kiện, báng gập linh hoạt.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const iframe = document.getElementById('api-frame');
+  const uid = '341603d98fed4b2bba8746914d9bc4ef'; // UID model STV-380
+  const client = new Sketchfab(iframe);
+
+  client.init(uid, {
+    success: function(api) {
+      api.start();
+      api.addEventListener('viewerready', function() {
+        console.log('Viewer STV-380 is ready!');
+      });
+    },
+    error: function() {
+      console.error('Viewer error');
+    }
+  });
+</script>

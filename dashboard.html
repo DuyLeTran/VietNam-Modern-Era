@@ -1,0 +1,1925 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Bảng số liệu | CC10Đ</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <!-- SheetJS for reading Excel files -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root{
+      --soft: #f8fafc;
+      --ring: rgba(16, 185, 129,.25);
+    }
+    body{ 
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+      line-height: 1.7;
+    }
+    .nav-blur{ backdrop-filter: saturate(180%) blur(10px); background: rgba(255,255,255,.85); }
+    .shadow-soft{ box-shadow: 0 10px 20px rgba(0,0,0,.05); }
+    .chart-container {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+      margin-bottom: 24px;
+      height: 450px;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 4px solid #3498db;
+      box-shadow: 0 4px 12px rgba(0,0,0,.05);
+      transition: transform 0.2s;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+    }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .metric-label {
+      color: #7f8c8d;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .trend-up { color: #27ae60; }
+    .trend-down { color: #e74c3c; }
+    .trend-stable { color: #f39c12; }
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: #6c757d;
+    }
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+    }
+    
+    /* Fix chart sizing issues */
+    .chart-container canvas {
+      max-height: 350px !important;
+      height: 350px !important;
+    }
+    
+    /* Tab styling */
+    .nav-tabs .nav-link {
+      border: none;
+      color: #6c757d;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 8px 8px 0 0;
+      margin-right: 4px;
+    }
+    .nav-tabs .nav-link.active {
+      background: #3498db;
+      color: white;
+      border: none;
+    }
+    .nav-tabs .nav-link:hover:not(.active) {
+      background: #f8f9fa;
+      color: #495057;
+    }
+    
+    /* Category colors */
+    .economic { border-left-color: #3498db; }
+    .environment { border-left-color: #27ae60; }
+    .social { border-left-color: #e74c3c; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg nav-blur border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html"><i class="bi bi-globe2 me-2"></i>CC10Đ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Bảng số liệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#timeline">Timeline</a></li>
+          <li class="nav-item"><a class="nav-link" href="khitai.html">Khí tài</a></li>
+        </ul>
+        <form class="d-none d-md-flex" role="search">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="q1" class="form-control" type="search" placeholder="Tìm mốc, chỉ số…" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="container py-5">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="display-5 fw-bold mb-3">Dashboard Số liệu Việt Nam</h1>
+        <p class="lead text-secondary">Phân tích dữ liệu thực tế về Kinh tế, Môi trường và Xã hội của Việt Nam từ World Bank</p>
+      </div>
+      <div class="col-lg-4 text-end">
+        <div class="d-flex gap-2 justify-content-end">
+          <button class="btn btn-outline-secondary" onclick="exportData()">
+            <i class="bi bi-download me-2"></i>Xuất dữ liệu
+          </button>
+          <button class="btn btn-primary" onclick="refreshCharts()">
+            <i class="bi bi-arrow-clockwise me-2"></i>Cập nhật
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics -->
+  <section class="container mb-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="metric-card economic">
+          <div class="metric-value" id="latestGDP">--</div>
+          <div class="metric-label">GDP (tỷ USD)</div>
+          <div class="mt-2">
+            <span id="gdpTrend" class="trend-up">--</span>
+            <small class="text-muted ms-2" id="gdpYear">--</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card environment">
+          <div class="metric-value" id="latestEnv">--</div>
+          <div class="metric-label">Quan hệ ngoại giao (số nước)</div>
+          <div class="mt-2">
+            <span id="envTrend" class="trend-stable">--</span>
+            <small class="text-muted ms-2" id="envYear">--</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-card social">
+          <div class="metric-value" id="latestSocial">--</div>
+          <div class="metric-label">Tỷ lệ biết chữ (%)</div>
+          <div class="mt-2">
+            <span id="socialTrend" class="trend-up">--</span>
+            <small class="text-muted ms-2" id="socialYear">--</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab Navigation -->
+  <section class="container mb-4">
+    <ul class="nav nav-tabs" id="dataTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="economic-tab" data-bs-toggle="tab" data-bs-target="#economic" type="button" role="tab">
+          <i class="bi bi-graph-up me-2"></i>Economic
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="diplomatic-tab" data-bs-toggle="tab" data-bs-target="#diplomatic" type="button" role="tab">
+          <i class="bi bi-flag me-2"></i>Diplomatic
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="social-tab" data-bs-toggle="tab" data-bs-target="#social" type="button" role="tab">
+          <i class="bi bi-people me-2"></i>Social
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Tab Content -->
+  <div class="tab-content" id="dataTabContent">
+    <!-- Economic Tab -->
+    <div class="tab-pane fade show active" id="economic" role="tabpanel">
+      <section class="container">
+        <div class="row">
+          <!-- GDP Chart -->
+          <div class="col-lg-6">
+            <div class="chart-container">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">GDP của Việt Nam (1985-2024)</h3>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-outline-primary active" onclick="switchChartType('gdp', 'line')">Đường</button>
+                  <button type="button" class="btn btn-outline-primary" onclick="switchChartType('gdp', 'bar')">Cột</button>
+                </div>
+              </div>
+              <div id="gdpLoading" class="loading">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <canvas id="gdpChart" style="display: none;"></canvas>
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Nguồn: World Bank - GDP (current US$)
+              </div>
+            </div>
+          </div>
+
+          <!-- GDP Per Capita Chart -->
+          <div class="col-lg-6">
+            <div class="chart-container">
+              <h3 class="h5 mb-3">GDP bình quân đầu người (1975-2024)</h3>
+              <div id="gdpPerCapitaLoading" class="loading">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <canvas id="gdpPerCapitaChart" style="display: none;"></canvas>
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Nguồn: World Bank - GDP per capita (current US$)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="row">
+          <!-- Economic Structure Chart -->
+          <div class="col-lg-6">
+            <div class="chart-container">
+              <h3 class="h5 mb-3">Cơ cấu kinh tế (1986-2024)</h3>
+              <div id="structureLoading" class="loading">
+                <div class="spinner-border text-success" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <canvas id="structureChart" style="display: none;"></canvas>
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Tỷ lệ đóng góp vào GDP (%)
+              </div>
+            </div>
+          </div>
+
+          <!-- Import Export Chart -->
+          <div class="col-lg-6">
+            <div class="chart-container">
+              <h3 class="h5 mb-3">Xuất nhập khẩu (1986-2024)</h3>
+              <div id="tradeLoading" class="loading">
+                <div class="spinner-border text-warning" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <canvas id="tradeChart" style="display: none;"></canvas>
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Giá trị xuất nhập khẩu (USD)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Third Row -->
+        <div class="row">
+          <!-- Inflation Chart -->
+          <div class="col-lg-12">
+            <div class="chart-container">
+              <h3 class="h5 mb-3">Lạm phát (1975-2024)</h3>
+              <div id="inflationLoading" class="loading">
+                <div class="spinner-border text-danger" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              <canvas id="inflationChart" style="display: none;"></canvas>
+              <div class="mt-3 small text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Nguồn: World Bank - Inflation consumer prices (annual %)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Economic Data Table -->
+        <div class="row">
+          <div class="col-12">
+            <div class="chart-container">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">Bảng dữ liệu Kinh tế</h3>
+                <div class="input-group" style="max-width: 300px;">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control" id="economicTableSearch" placeholder="Tìm kiếm...">
+                </input>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover" id="economicDataTable">
+                <thead class="table-light">
+                  <tr>
+                    <th>Năm</th>
+                    <th>GDP (tỷ USD)</th>
+                    <th>GDP bình quân (USD)</th>
+                    <th>Tăng trưởng (%)</th>
+                    <th>Thay đổi GDP</th>
+                  </tr>
+                </thead>
+                <tbody id="economicTableBody">
+                  <tr>
+                    <td colspan="5" class="text-center text-muted">
+                      <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                      Đang tải dữ liệu...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Diplomatic Tab -->
+  <div class="tab-pane fade" id="diplomatic" role="tabpanel">
+    <section class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="chart-container">
+            <h3 class="h5 mb-3">Quan hệ ngoại giao của Việt Nam theo năm</h3>
+            <div id="diplomaticLoading" class="loading">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <canvas id="diplomaticChart" style="display: none;"></canvas>
+            <div class="mt-3 small text-muted">
+              <i class="bi bi-info-circle me-1"></i>
+              Nguồn: Hồ sơ ngoại giao - số nước thiết lập quan hệ ngoại giao với Việt Nam
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Social Tab -->
+  <div class="tab-pane fade" id="social" role="tabpanel">
+    <section class="container">
+      <div class="row">
+        <!-- Unemployment Rate Chart -->
+        <div class="col-lg-6">
+          <div class="chart-container">
+            <h3 class="h5 mb-3">Tỷ lệ thất nghiệp (1991-2024)</h3>
+            <div id="unemploymentLoading" class="loading">
+              <div class="spinner-border text-danger" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <canvas id="unemploymentChart" style="display: none;"></canvas>
+            <div class="mt-3 small text-muted">
+              <i class="bi bi-info-circle me-1"></i>
+              Nguồn: ILO - Tỷ lệ thất nghiệp (%)
+            </div>
+          </div>
+        </div>
+
+        <!-- Life Expectancy Chart -->
+        <div class="col-lg-6">
+          <div class="chart-container">
+            <h3 class="h5 mb-3">Tuổi thọ trung bình</h3>
+            <div id="lifeExpectancyLoading" class="loading">
+              <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <canvas id="lifeExpectancyChart" style="display: none;"></canvas>
+            <div class="mt-3 small text-muted">
+              <i class="bi bi-info-circle me-1"></i>
+              Tuổi thọ trung bình khi sinh (năm)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="row">
+        <!-- Birth Death Rate Chart -->
+        <div class="col-lg-6">
+          <div class="chart-container">
+            <h3 class="h5 mb-3">Tỷ lệ sinh, tử vong thô (trên 1.000 người)</h3>
+            <div id="birthDeathLoading" class="loading">
+              <div class="spinner-border text-warning" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <canvas id="birthDeathChart" style="display: none;"></canvas>
+            <div class="mt-3 small text-muted">
+              <i class="bi bi-info-circle me-1"></i>
+              Tỷ lệ sinh và tử vong thô (per 1,000 people)
+            </div>
+          </div>
+        </div>
+
+        <!-- Literacy Rate Chart -->
+        <div class="col-lg-6">
+          <div class="chart-container">
+            <h3 class="h5 mb-3">Tỷ lệ biết chữ (1979-2022)</h3>
+            <div id="literacyLoading" class="loading">
+              <div class="spinner-border text-info" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+            <canvas id="literacyChart" style="display: none;"></canvas>
+            <div class="mt-3 small text-muted">
+              <i class="bi bi-info-circle me-1"></i>
+              Tỷ lệ biết chữ từ người 15 tuổi trở lên (%)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="border-top py-4 mt-5 small text-secondary">
+  <div class="container text-center">
+    <div class="fw-semibold text-dark mb-2">CC10Đ - Dashboard</div>
+    <p class="mb-0">Dữ liệu từ World Bank - Phân tích Kinh tế, Môi trường và Xã hội Việt Nam</p>
+  </div>
+</footer>
+
+<!-- JS: Bootstrap + Charts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ===== Data Storage =====
+  let economicData = {};
+  let diplomaticData = {};
+  let socialData = {};
+  let currentTab = 'economic';
+  
+  // ===== Chart Objects =====
+  let gdpChart, gdpPerCapitaChart, structureChart, tradeChart, inflationChart;
+  let diplomaticChart, unemploymentChart, lifeExpectancyChart, birthDeathChart, literacyChart;
+  
+  // ===== Load CSV Data =====
+  async function loadCSVData() {
+    try {
+      console.log('Loading CSV data...');
+      
+      // Load Economic data
+      await loadEconomicData();
+      
+      // Load Diplomatic data
+      await loadDiplomaticData();
+      
+      // Load Social data
+      await loadSocialData();
+      
+      // Update metrics
+      updateMetrics();
+      
+      // Initialize charts for current tab
+      initChartsForTab(currentTab);
+      
+      console.log('All data loaded successfully');
+      
+    } catch (error) {
+      console.error('Error loading CSV data:', error);
+      showError('Không thể tải dữ liệu CSV. Vui lòng kiểm tra đường dẫn file.');
+    }
+  }
+  
+  // ===== Load Economic Data =====
+  async function loadEconomicData() {
+    try {
+      // Load GDP data
+      const gdpResponse = await fetch('data/Economic/GDP current US.csv');
+      const gdpText = await gdpResponse.text();
+      economicData.gdp = parseCSV(gdpText);
+      
+      // Load GDP per capita data
+      const gdpPerCapitaResponse = await fetch('data/Economic/GDP per capita current US.csv');
+      const gdpPerCapitaText = await gdpPerCapitaResponse.text();
+      economicData.gdpPerCapita = parseCSV(gdpPerCapitaText);
+      
+      // Load Economic Structure data
+      const structureResponse = await fetch('data/Economic/cơ cấu kinh tế.csv');
+      const structureText = await structureResponse.text();
+      economicData.structure = parseCSV(structureText);
+      console.log('Raw structure CSV text:', structureText.substring(0, 200) + '...');
+      
+      // Load Import Export data
+      const tradeResponse = await fetch('data/Economic/giá trị xuất nhập khẩu.csv');
+      const tradeText = await tradeResponse.text();
+      economicData.trade = parseCSV(tradeText);
+      
+      // Load Inflation data
+      const inflationResponse = await fetch('data/Economic/Inflation consumer prices annual.csv');
+      const inflationText = await inflationResponse.text();
+      economicData.inflation = parseCSV(inflationText);
+      
+      console.log('Economic data loaded:', economicData);
+      
+    } catch (error) {
+      console.error('Error loading economic data:', error);
+      throw error;
+    }
+  }
+  
+  // ===== Load Social Data =====
+  async function loadSocialData() {
+    try {
+      // Load Unemployment data
+      const unemploymentResponse = await fetch('data/Social/tổng tỷ lệ thất nghiệp trong tổng lực lượng lao động (ước tính theo mô hình của ILO)(ước tính mô hình của Tổ chức Lao động Quốc tế (ILO)).csv');
+      const unemploymentText = await unemploymentResponse.text();
+      socialData.unemployment = parseCSV(unemploymentText);
+      
+      // Load Literacy data
+      const literacyResponse = await fetch('data/Social/Tỷ lệ biết chữ từ người 15 tuôi trở lên .csv');
+      const literacyText = await literacyResponse.text();
+      socialData.literacy = parseCSV(literacyText);
+      
+      console.log('Social data loaded:', socialData);
+      
+    } catch (error) {
+      console.error('Error loading social data:', error);
+      // Don't throw error, just log it
+    }
+  }
+  
+  // ===== Parse CSV =====
+  function parseCSV(csvText) {
+    const lines = csvText.split('\n');
+    const data = [];
+    
+    // Parse headers more carefully to handle quoted fields
+    const headerLine = lines[0];
+    const headers = [];
+    let currentHeader = '';
+    let inQuotes = false;
+    
+    for (let i = 0; i < headerLine.length; i++) {
+      const char = headerLine[i];
+      if (char === '"') {
+        inQuotes = !inQuotes;
+      } else if (char === ',' && !inQuotes) {
+        headers.push(currentHeader.trim());
+        currentHeader = '';
+      } else {
+        currentHeader += char;
+      }
+    }
+    headers.push(currentHeader.trim());
+    
+    console.log('Parsed CSV Headers:', headers);
+    
+    for (let i = 1; i < lines.length; i++) {
+      if (lines[i].trim()) {
+        const line = lines[i];
+        const values = [];
+        let currentValue = '';
+        inQuotes = false;
+        
+        // Parse values more carefully to handle quoted fields
+        for (let j = 0; j < line.length; j++) {
+          const char = line[j];
+          if (char === '"') {
+            inQuotes = !inQuotes;
+          } else if (char === ',' && !inQuotes) {
+            values.push(currentValue.trim());
+            currentValue = '';
+          } else {
+            currentValue += char;
+          }
+        }
+        values.push(currentValue.trim());
+        
+        const row = {};
+        
+        for (let j = 0; j < headers.length; j++) {
+          const header = headers[j];
+          let value = values[j] ? values[j].trim() : '';
+          
+          // Remove quotes if present
+          if (value.startsWith('"') && value.endsWith('"')) {
+            value = value.slice(1, -1);
+          }
+          
+          // Skip empty values and unnamed columns
+          if (value && !header.startsWith('Unnamed')) {
+            // Try to parse as number
+            const numValue = parseFloat(value);
+            if (!isNaN(numValue)) {
+              row[header] = numValue;
+            } else {
+              row[header] = value;
+            }
+          }
+        }
+        
+        // For structure data, we want all rows
+        if (Object.keys(row).length > 2) { // At least year + some data
+          data.push(row);
+        }
+      }
+    }
+    
+    console.log('Parsed CSV data:', data);
+    return data;
+  }
+  
+  // ===== Update Metrics =====
+  function updateMetrics() {
+    // Update GDP metrics
+    if (economicData.gdp && economicData.gdp.length > 0) {
+      const vietnamData = economicData.gdp.find(row => row['Country Name'] === 'Viet Nam');
+      if (vietnamData) {
+        const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => b - a);
+        if (years.length > 0) {
+          const latestYear = years[0];
+          const latestValue = vietnamData[latestYear];
+          const previousYear = years[1];
+          const previousValue = vietnamData[previousYear];
+          
+          document.getElementById('latestGDP').textContent = (latestValue / 1e9).toFixed(1);
+          document.getElementById('gdpYear').textContent = latestYear;
+          
+          if (previousValue) {
+            const change = latestValue - previousValue;
+            const changePercent = (change / previousValue * 100);
+            const trendElement = document.getElementById('gdpTrend');
+            trendElement.textContent = `${changePercent > 0 ? '+' : ''}${changePercent.toFixed(1)}%`;
+            trendElement.className = changePercent > 0 ? 'trend-up' : changePercent < 0 ? 'trend-down' : 'trend-stable';
+          }
+        }
+      }
+    }
+    
+    // Update diplomatic metric (fixed to 193 countries)
+    const envEl = document.getElementById('latestEnv');
+    if (envEl) {
+      envEl.textContent = '193';
+      const envYearEl = document.getElementById('envYear');
+      if (envYearEl) {
+        envYearEl.textContent = new Date().getFullYear();
+      }
+    }
+
+    // Update social literacy metric (fixed to 96%)
+    const socialEl = document.getElementById('latestSocial');
+    if (socialEl) {
+      socialEl.textContent = '96%';
+      const socialYearEl = document.getElementById('socialYear');
+      if (socialYearEl) {
+        socialYearEl.textContent = '2022';
+      }
+    }
+  }
+  
+  // ===== Initialize Charts for Tab =====
+  function initChartsForTab(tabName) {
+    switch(tabName) {
+      case 'economic':
+        initEconomicCharts();
+        break;
+      case 'diplomatic':
+        initDiplomaticCharts();
+        break;
+      case 'social':
+        initSocialCharts();
+        break;
+    }
+  }
+  
+  // ===== Economic Charts =====
+  function initEconomicCharts() {
+    if (!economicData.gdp || economicData.gdp.length === 0) return;
+    
+    const vietnamData = economicData.gdp.find(row => row['Country Name'] === 'Viet Nam');
+    if (!vietnamData) return;
+    
+    // GDP Chart
+    initGDPChart(vietnamData);
+    
+    // GDP Per Capita Chart
+    initGDPPerCapitaChart();
+    
+    // Economic Structure Chart
+    initStructureChart();
+    
+    // Trade Chart
+    initTradeChart();
+    
+    // Inflation Chart
+    initInflationChart();
+    
+    // Populate table
+    populateEconomicTable(vietnamData);
+  }
+  
+  function initGDPChart(vietnamData) {
+    const canvas = document.getElementById('gdpChart');
+    const loading = document.getElementById('gdpLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    const values = years.map(year => vietnamData[year] / 1e9); // Convert to billions
+    
+    gdpChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'GDP (tỷ USD)',
+          data: values,
+          borderColor: '#3498db',
+          backgroundColor: 'rgba(52, 152, 219, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { color: '#666' }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  function initGDPPerCapitaChart() {
+    const canvas = document.getElementById('gdpPerCapitaChart');
+    const loading = document.getElementById('gdpPerCapitaLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!economicData.gdpPerCapita || economicData.gdpPerCapita.length === 0) return;
+    
+    const vietnamData = economicData.gdpPerCapita.find(row => row['Country Name'] === 'Viet Nam');
+    if (!vietnamData) return;
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    const values = years.map(year => vietnamData[year]);
+    
+    gdpPerCapitaChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'GDP bình quân (USD)',
+          data: values,
+          borderColor: '#e74c3c',
+          backgroundColor: 'rgba(231, 76, 60, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 3,
+          pointHoverRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { color: '#666' }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Economic Structure Chart =====
+  function initStructureChart() {
+    const canvas = document.getElementById('structureChart');
+    const loading = document.getElementById('structureLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!economicData.structure || economicData.structure.length === 0) return;
+    
+    console.log('Structure data loaded:', economicData.structure);
+    
+    // Extract years and data from the CSV structure
+    const years = [];
+    const agricultureData = [];
+    const industryData = [];
+    const serviceData = [];
+    
+    // Process each row in the structure data
+    economicData.structure.forEach(row => {
+      console.log('Processing row:', row);
+      if (row.Năm && !isNaN(row.Năm)) {
+        years.push(row.Năm);
+        agricultureData.push(row['Nông, lâm nghiệp và thủy sản']);
+        industryData.push(row['Công nghiệp và xây dựng']);
+        serviceData.push(row['Dịch vụ']);
+        
+        console.log('Added data:', {
+          year: row.Năm,
+          agriculture: row['Nông, lâm nghiệp và thủy sản'],
+          industry: row['Công nghiệp và xây dựng'],
+          service: row['Dịch vụ']
+        });
+      }
+    });
+    
+    console.log('Processed data:', {
+      years: years,
+      agriculture: agricultureData,
+      industry: industryData,
+      services: serviceData
+    });
+    
+    const datasets = [
+      {
+        label: 'Nông, lâm nghiệp và thủy sản',
+        data: agricultureData,
+        borderColor: '#27ae60',
+        backgroundColor: 'rgba(39, 174, 96, 0.1)',
+        fill: false,
+        tension: 0.4,
+        pointRadius: 3,
+        pointHoverRadius: 5
+      },
+      {
+        label: 'Công nghiệp và xây dựng',
+        data: industryData,
+        borderColor: '#3498db',
+        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+        fill: false,
+        tension: 0.4,
+        pointRadius: 3,
+        pointHoverRadius: 5
+      },
+      {
+        label: 'Dịch vụ',
+        data: serviceData,
+        borderColor: '#e74c3c',
+        backgroundColor: 'rgba(231, 76, 60, 0.1)',
+        fill: false,
+        tension: 0.4,
+        pointRadius: 3,
+        pointHoverRadius: 5
+      }
+    ];
+    
+    // Debug: Check if any data is missing
+    console.log('Final datasets check:', {
+      agriculture: {
+        label: datasets[0].label,
+        dataLength: datasets[0].data.length,
+        data: datasets[0].data,
+        hasNaN: datasets[0].data.some(d => isNaN(d))
+      },
+      industry: {
+        label: datasets[1].label,
+        dataLength: datasets[1].data.length,
+        data: datasets[1].data,
+        hasNaN: datasets[1].data.some(d => isNaN(d))
+      },
+      service: {
+        label: datasets[2].label,
+        dataLength: datasets[2].data.length,
+        data: datasets[2].data,
+        hasNaN: datasets[2].data.some(d => isNaN(d))
+      }
+    });
+    
+    structureChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: 'top',
+            labels: { boxWidth: 12, usePointStyle: true }
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.parsed.toFixed(2) + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 50,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Trade Chart =====
+  function initTradeChart() {
+    const canvas = document.getElementById('tradeChart');
+    const loading = document.getElementById('tradeLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!economicData.trade || economicData.trade.length === 0) return;
+    
+    const exportData = economicData.trade.find(row => row.Type === 'Export');
+    const importData = economicData.trade.find(row => row.Type === 'Import');
+    
+    if (!exportData || !importData) return;
+    
+    const years = Object.keys(exportData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    
+    console.log('Trade data - Export:', exportData);
+    console.log('Trade data - Import:', importData);
+    console.log('Years:', years);
+    
+    // Add toggle buttons for chart type
+    const chartContainer = canvas.parentElement;
+    const toggleButtons = document.createElement('div');
+    toggleButtons.className = 'btn-group btn-group-sm mb-3';
+    toggleButtons.innerHTML = `
+      <button type="button" class="btn btn-outline-warning active" onclick="switchTradeChartType('bar')">Cột</button>
+      <button type="button" class="btn btn-outline-warning" onclick="switchTradeChartType('line')">Đường</button>
+    `;
+    
+    // Insert toggle buttons after the title
+    const title = chartContainer.querySelector('h3');
+    title.parentNode.insertBefore(toggleButtons, title.nextSibling);
+    
+    tradeChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Xuất khẩu',
+            data: years.map(year => exportData[year] / 1e9), // Convert to billions
+            backgroundColor: '#27ae60',
+            borderRadius: 4,
+            borderColor: '#27ae60',
+            borderWidth: 1
+          },
+          {
+            label: 'Nhập khẩu',
+            data: years.map(year => importData[year] / 1e9), // Convert to billions
+            backgroundColor: '#e74c3c',
+            borderRadius: 4,
+            borderColor: '#e74c3c',
+            borderWidth: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: 'top',
+            labels: { boxWidth: 12, usePointStyle: true }
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.parsed.toFixed(2) + ' tỷ USD';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + ' tỷ';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Inflation Chart =====
+  function initInflationChart() {
+    const canvas = document.getElementById('inflationChart');
+    const loading = document.getElementById('inflationLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!economicData.inflation || economicData.inflation.length === 0) return;
+    
+    const vietnamData = economicData.inflation.find(row => row['Country Name'] === 'Viet Nam');
+    if (!vietnamData) return;
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    const values = years.map(year => vietnamData[year]);
+    
+    inflationChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Lạm phát (%)',
+          data: values,
+          borderColor: '#9b59b6',
+          backgroundColor: 'rgba(155, 89, 182, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          pointBackgroundColor: '#9b59b6'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.parsed.toFixed(2) + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Diplomatic Data Loader =====
+  async function loadDiplomaticData() {
+    try {
+      // Read Excel file as binary and parse via SheetJS
+      const res = await fetch('data/Diplomatic/Số nước ký kết quan hệ ngoại giao.xlsx');
+      const arrayBuf = await res.arrayBuffer();
+      const workbook = XLSX.read(arrayBuf, { type: 'array' });
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const json = XLSX.utils.sheet_to_json(sheet, { defval: null });
+      diplomaticData.series = json;
+      console.log('Diplomatic data parsed:', json);
+    } catch (e) {
+      console.error('Failed to load diplomatic data:', e);
+      diplomaticData.series = [];
+    }
+  }
+
+  // ===== Diplomatic Charts =====
+  function initDiplomaticCharts() {
+    const canvas = document.getElementById('diplomaticChart');
+    const loading = document.getElementById('diplomaticLoading');
+    if (!canvas) return;
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+
+    const rows = diplomaticData.series || [];
+    if (!rows.length) return;
+
+    // Try to infer columns: expect something like Year and Count
+    // Find numeric year-like keys and value column
+    const sample = rows[0];
+    let yearKey = Object.keys(sample).find(k => /năm|year/i.test(k));
+    if (!yearKey) yearKey = Object.keys(sample)[0];
+    let valueKey = Object.keys(sample).find(k => /số|count|tổng/i.test(k) && k !== yearKey);
+    if (!valueKey) valueKey = Object.keys(sample)[1] || yearKey;
+
+    const years = rows.map(r => r[yearKey]).filter(v => v != null).sort((a,b)=>a-b);
+    const values = years.map(y => {
+      const row = rows.find(r => r[yearKey] === y);
+      const v = row ? Number(row[valueKey]) : null;
+      return isNaN(v) ? null : v;
+    });
+
+    diplomaticChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Số quốc gia có quan hệ ngoại giao',
+          data: values,
+          borderColor: '#0d6efd',
+          backgroundColor: 'rgba(13,110,253,0.1)',
+          fill: true,
+          tension: 0.35,
+          pointRadius: 3,
+          pointHoverRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index', intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)', titleColor: 'white', bodyColor: 'white'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { color: '#666' }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { color: '#666', maxRotation: 45, minRotation: 0, padding: 8 }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: { padding: { top: 20, bottom: 40, left: 10, right: 10 } }
+      }
+    });
+
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Social Charts =====
+  function initSocialCharts() {
+    // Unemployment chart
+    initUnemploymentChart();
+    
+    // Life Expectancy chart
+    initLifeExpectancyChart();
+    
+    // Birth Death Rate chart
+    initBirthDeathChart();
+    
+    // Literacy Rate chart
+    initLiteracyChart();
+  }
+  
+  // ===== Unemployment Chart =====
+  function initUnemploymentChart() {
+    const canvas = document.getElementById('unemploymentChart');
+    const loading = document.getElementById('unemploymentLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!socialData.unemployment || socialData.unemployment.length === 0) return;
+    
+    const vietnamData = socialData.unemployment.find(row => row['Country Name'] === 'Viet Nam');
+    if (!vietnamData) return;
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    const values = years.map(year => vietnamData[year]);
+    
+    console.log('Unemployment data:', { years, values });
+    
+    const unemploymentChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Tỷ lệ thất nghiệp (%)',
+          data: values,
+          borderColor: '#e74c3c',
+          backgroundColor: 'rgba(231, 76, 60, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 3,
+          pointHoverRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.parsed.toFixed(2) + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Life Expectancy Chart =====
+  function initLifeExpectancyChart() {
+    const canvas = document.getElementById('lifeExpectancyChart');
+    const loading = document.getElementById('lifeExpectancyLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    // Placeholder data for life expectancy (since we don't have the actual CSV)
+    const years = ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2023'];
+    const maleData = [65.2, 67.8, 70.1, 72.3, 73.8, 75.2, 76.1, 76.8];
+    const femaleData = [69.8, 72.1, 74.5, 76.2, 77.9, 79.1, 80.2, 81.1];
+    
+    const lifeExpectancyChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Nam giới',
+            data: maleData,
+            borderColor: '#3498db',
+            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          },
+          {
+            label: 'Nữ giới',
+            data: femaleData,
+            borderColor: '#e74c3c',
+            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: 'top',
+            labels: { boxWidth: 12, usePointStyle: true }
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.parsed.toFixed(1) + ' năm';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + ' năm';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Birth Death Rate Chart =====
+  function initBirthDeathChart() {
+    const canvas = document.getElementById('birthDeathChart');
+    const loading = document.getElementById('birthDeathLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    // Placeholder data for birth and death rates (since we don't have the actual CSV)
+    const years = ['1990', '1995', '2000', '2005', '2010', '2015', '2020', '2023'];
+    const birthRate = [31.2, 28.5, 25.8, 22.1, 19.4, 17.2, 15.8, 14.9];
+    const deathRate = [7.8, 7.2, 6.8, 6.5, 6.2, 6.0, 5.8, 5.7];
+    
+    const birthDeathChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Tỷ lệ sinh thô',
+            data: birthRate,
+            borderColor: '#27ae60',
+            backgroundColor: 'rgba(39, 174, 96, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          },
+          {
+            label: 'Tỷ lệ tử vong thô',
+            data: deathRate,
+            borderColor: '#e74c3c',
+            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+            fill: false,
+            tension: 0.4,
+            pointRadius: 3,
+            pointHoverRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { 
+            position: 'top',
+            labels: { boxWidth: 12, usePointStyle: true }
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.dataset.label + ': ' + context.parsed.toFixed(1) + ' per 1,000';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + ' per 1,000';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Literacy Rate Chart =====
+  function initLiteracyChart() {
+    const canvas = document.getElementById('literacyChart');
+    const loading = document.getElementById('literacyLoading');
+    
+    if (!canvas) return;
+    
+    // Set canvas dimensions explicitly
+    canvas.style.width = '100%';
+    canvas.style.height = '350px';
+    
+    if (!socialData.literacy || socialData.literacy.length === 0) return;
+    
+    const vietnamData = socialData.literacy.find(row => row['Country Name'] === 'Viet Nam');
+    if (!vietnamData) return;
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+    const values = years.map(year => vietnamData[year]);
+    
+    console.log('Literacy data:', { years, values });
+    
+    const literacyChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Tỷ lệ biết chữ (%)',
+          data: values,
+          borderColor: '#9b59b6',
+          backgroundColor: 'rgba(155, 89, 182, 0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          borderWidth: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+            backgroundColor: 'rgba(0,0,0,0.8)',
+            titleColor: 'white',
+            bodyColor: 'white',
+            callbacks: {
+              label: function(context) {
+                return context.parsed.toFixed(1) + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 80,
+            max: 100,
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          },
+          x: {
+            grid: { color: 'rgba(0,0,0,0.1)' },
+            ticks: { 
+              color: '#666',
+              maxRotation: 45,
+              minRotation: 0,
+              padding: 8
+            }
+          }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        layout: {
+          padding: {
+            top: 20,
+            bottom: 40,
+            left: 10,
+            right: 10
+          }
+        }
+      }
+    });
+    
+    // Hide loading, show chart
+    loading.style.display = 'none';
+    canvas.style.display = 'block';
+  }
+  
+  // ===== Functions =====
+  function switchChartType(chartName, type) {
+    if (chartName === 'gdp' && gdpChart) {
+      gdpChart.config.type = type;
+      gdpChart.update();
+      
+      // Update button states
+      document.querySelectorAll('[onclick*="gdp"]').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+  }
+  
+  function switchTradeChartType(type) {
+    if (tradeChart) {
+      tradeChart.config.type = type;
+      tradeChart.update();
+      
+      // Update button states
+      document.querySelectorAll('[onclick*="switchTradeChartType"]').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+  }
+  
+  function refreshCharts() {
+    if (gdpChart) gdpChart.update();
+    if (gdpPerCapitaChart) gdpPerCapitaChart.update();
+    if (structureChart) structureChart.update();
+    if (tradeChart) tradeChart.update();
+    if (inflationChart) inflationChart.update();
+    if (environmentChart) environmentChart.update();
+    if (unemploymentChart) unemploymentChart.update();
+    if (lifeExpectancyChart) lifeExpectancyChart.update();
+    if (birthDeathChart) birthDeathChart.update();
+    if (literacyChart) literacyChart.update();
+  }
+  
+  function exportData() {
+    let csv = '';
+    
+    if (currentTab === 'economic' && economicData.gdp) {
+      const vietnamData = economicData.gdp.find(row => row['Country Name'] === 'Viet Nam');
+      if (vietnamData) {
+        csv = 'Năm,GDP (tỷ USD)\n';
+        const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => a - b);
+        years.forEach(year => {
+          const value = vietnamData[year] / 1e9;
+          csv += `${year},${value.toFixed(2)}\n`;
+        });
+      }
+    }
+    
+    if (csv) {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vietnam_${currentTab}_data.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  }
+  
+  function populateEconomicTable(vietnamData) {
+    const tbody = document.getElementById('economicTableBody');
+    if (!tbody) return;
+    
+    const years = Object.keys(vietnamData).filter(key => !isNaN(key)).sort((a, b) => b - a);
+    const tableData = [];
+    
+    years.forEach(year => {
+      const gdpValue = vietnamData[year];
+      if (gdpValue) {
+        tableData.push({
+          year: year,
+          gdp: gdpValue / 1e9,
+          gdpPerCapita: 0, // Placeholder
+          growth: 0, // Placeholder
+          change: 0 // Placeholder
+        });
+      }
+    });
+    
+    // Calculate changes
+    for (let i = 0; i < tableData.length - 1; i++) {
+      const current = tableData[i];
+      const previous = tableData[i + 1];
+      
+      if (previous.gdp > 0) {
+        current.change = current.gdp - previous.gdp;
+        current.growth = (current.change / previous.gdp * 100);
+      }
+    }
+    
+    tbody.innerHTML = tableData.map(row => `
+      <tr>
+        <td><strong>${row.year}</strong></td>
+        <td>${row.gdp.toFixed(2)}</td>
+        <td>${row.gdpPerCapita.toFixed(0)}</td>
+        <td>${row.growth.toFixed(1)}%</td>
+        <td>
+          <span class="badge ${row.change > 0 ? 'bg-success' : row.change < 0 ? 'bg-danger' : 'bg-warning'}">
+            ${row.change > 0 ? '+' : ''}${row.change.toFixed(2)}
+          </span>
+        </td>
+      </tr>
+    `).join('');
+  }
+  
+  function setupTableSearch() {
+    const searchInput = document.getElementById('economicTableSearch');
+    if (!searchInput) return;
+    
+    searchInput.addEventListener('input', function() {
+      const searchTerm = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#economicTableBody tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    });
+  }
+  
+  function showError(message) {
+    // Show error message to user
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'alert alert-danger alert-dismissible fade show';
+    errorDiv.innerHTML = `
+      ${message}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.querySelector('.container').insertBefore(errorDiv, document.querySelector('.container').firstChild);
+  }
+  
+  // ===== Tab Change Handler =====
+  document.addEventListener('shown.bs.tab', function(event) {
+    const tabId = event.target.getAttribute('data-bs-target').substring(1);
+    currentTab = tabId;
+    
+    // Initialize charts for the new tab
+    setTimeout(() => {
+      initChartsForTab(tabId);
+    }, 100);
+  });
+  
+  // ===== Initialize =====
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, starting data load...');
+    setupTableSearch();
+    loadCSVData();
+  });
+  
+  // ===== Responsive charts =====
+  window.addEventListener('resize', function() {
+    if (gdpChart) gdpChart.resize();
+    if (gdpPerCapitaChart) gdpPerCapitaChart.resize();
+    if (structureChart) structureChart.resize();
+    if (tradeChart) tradeChart.resize();
+    if (inflationChart) inflationChart.resize();
+    if (diplomaticChart) diplomaticChart.resize();
+    if (unemploymentChart) unemploymentChart.resize();
+    if (lifeExpectancyChart) lifeExpectancyChart.resize();
+    if (birthDeathChart) birthDeathChart.resize();
+    if (literacyChart) literacyChart.resize();
+  });
+</script>
+</body>
+</html>

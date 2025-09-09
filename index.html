@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CC10Đ (1976–2018)</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{
+      --soft: #f8fafc;
+      --ring: rgba(16, 185, 129,.25);
+    }
+    body{ background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%); }
+    .nav-blur{ backdrop-filter: saturate(180%) blur(10px); background: rgba(255,255,255,.85); }
+    .shadow-soft{ box-shadow: 0 10px 20px rgba(0,0,0,.05); }
+    .stat{ border:1px solid #eef2f7; border-radius:16px; padding:14px; background:#fff }
+    .timeline-dot{ width:14px; height:14px; border-radius:50%; background:#0d6efd; box-shadow:0 0 0 6px rgba(13,110,253,.1) }
+    .badge-economy{ background: #e6f4ea; color:#157347 }
+    .badge-diplomacy{ background:#efe7fb; color:#6f42c1 }
+    .badge-politics{ background:#e7f1ff; color:#0d6efd }
+    .badge-society{ background:#fff4e5; color:#b58105 }
+    .ring{ box-shadow: 0 0 0 4px var(--ring); }
+    .hero-underline span{ text-decoration-thickness: .35rem; text-underline-offset: .35rem; }
+    .hero-underline .u1{ text-decoration-color:#34d399 }
+    .hero-underline .u2{ text-decoration-color:#fbbf24 }
+    .hero-underline .u3{ text-decoration-color:#93c5fd }
+    .hero-underline .u4{ text-decoration-color:#e879f9 }
+    
+    /* Ẩn tất cả tab content mặc định */
+    .tab-content .tab-pane {
+      display: none;
+    }
+    
+    /* Chỉ hiển thị tab content khi có class show và active */
+    .tab-content .tab-pane.show.active {
+      display: block;
+    }
+    
+    /* Đảm bảo tab đầu tiên hiển thị khi load trang */
+    .tab-content .tab-pane.fade.show.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- <div style="background-color: #000000;"> -->
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg nav-blur border-bottom sticky-top">
+    
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#"><i class="bi bi-globe2 me-2"></i>CC10Đ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Bảng số liệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timeline">Timeline</a></li>
+          <li class="nav-item"><a class="nav-link" href="khitai.html">Khí tài</a></li>
+        </ul>
+        <form class="d-none d-md-flex" role="search">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="q1" class="form-control" type="search" placeholder="Tìm mốc, chỉ số…" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold lh-sm hero-underline">
+          <!-- Luận cứ cho nhận định: -->
+          <!-- <div class="mt-2 text-secondary">"Đất nước ta chưa bao giờ có được <span class="u1">cơ đồ</span>, <span class="u2">tiềm lực</span>, <span class="u3">vị thế</span> và <span class="u4">uy tín quốc tế</span> như ngày nay"</div> -->
+          <img src="assets/TBT_NPT.jpg" alt="TBT_NPT" class="img-fluid" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#videoModal">
+        </h1>
+    
+        <p class="mt-3 text-secondary">Giai đoạn 1976–2018: hệ thống hóa chỉ số kinh tế–xã hội, mốc hội nhập, thành tựu đối ngoại để xây dựng bộ luận cứ chặt chẽ, trực quan.</p>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light"><i class="bi bi-graph-up me-1"></i>Tăng trưởng</span>
+          <span class="badge text-bg-light"><i class="bi bi-people me-1"></i>Xã hội</span>
+          <span class="badge text-bg-light"><i class="bi bi-globe me-1"></i>Hội nhập</span>
+          <span class="badge text-bg-light"><i class="bi bi-shield-check me-1"></i>Uy tín</span>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+          <a href="dashboard.html" class="btn btn-primary"><i class="bi bi-compass me-2"></i>Khám phá dữ liệu</a>
+          <a href="#timeline" class="btn btn-outline-secondary"><i class="bi bi-journal-text me-2"></i>Đọc timeline</a>
+        </div>
+      </div>
+      <div class="col-lg-5" style="margin-top: 40px;">
+        <div class="p-4 bg-white border rounded-4 shadow-soft">
+          <div class="row g-3">
+            <div class="col-6"><div class="stat">
+              <div class="small text-uppercase text-secondary">GDP (tỷ USD)</div>
+              <div class="fs-3 fw-semibold">~476.4</div>
+              <div class="small text-secondary">2024 (giá hiện hành)</div>
+            </div></div>
+            <div class="col-6"><div class="stat">
+              <div class="small text-uppercase text-secondary">Xuất khẩu (tỷ USD)</div>
+              <div class="fs-3 fw-semibold">~370</div>
+              <div class="small text-secondary">2021</div>
+            </div></div>
+            <div class="col-6"><div class="stat">
+              <div class="small text-uppercase text-secondary">Tỷ lệ thất nghiệp (%)</div>
+              <div class="fs-3 fw-semibold">&lt;1,5%</div>
+              <div class="small text-secondary">2018</div>
+            </div></div>
+            <div class="col-6"><div class="stat">
+              <div class="small text-secondary">Tuổi thọ (năm)</div>
+              <div class="fs-3 fw-semibold">&gt;76</div>
+              <div class="small text-secondary">2023</div>
+            </div></div>
+          </div>
+      
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pillars -->
+  <section class="container pb-4">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="p-4 bg-white border rounded-4 h-100">
+          <div class="d-flex align-items-center gap-2"><span class="badge text-bg-light ring"><i class="bi bi-shield-check me-1"></i></span><h3 class="h6 m-0">Cơ đồ</h3></div>
+          <ul class="mt-2 small text-secondary mb-0">
+            <li>Ổn định chính trị – xã hội</li>
+            <li>Hoàn thiện pháp luật</li>
+            <li>Hạ tầng cải thiện</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-4 bg-white border rounded-4 h-100">
+          <div class="d-flex align-items-center gap-2"><span class="badge text-bg-light ring"><i class="bi bi-graph-up-arrow me-1"></i></span><h3 class="h6 m-0">Tiềm lực</h3></div>
+          <ul class="mt-2 small text-secondary mb-0">
+            <li>Quy mô GDP mở rộng</li>
+            <li>Khu vực tư nhân phát triển</li>
+            <li>Xuất khẩu đa dạng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-4 bg-white border rounded-4 h-100">
+          <div class="d-flex align-items-center gap-2"><span class="badge text-bg-light ring"><i class="bi bi-trophy me-1"></i></span><h3 class="h6 m-0">Vị thế</h3></div>
+          <ul class="mt-2 small text-secondary mb-0">
+            <li>ASEAN, APEC, WTO</li>
+            <li>Đối tác chiến lược/toàn diện</li>
+            <li>Chuỗi giá trị khu vực</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="p-4 bg-white border rounded-4 h-100">
+          <div class="d-flex align-items-center gap-2"><span class="badge text-bg-light ring"><i class="bi bi-patch-check me-1"></i></span><h3 class="h6 m-0">Uy tín</h3></div>
+          <ul class="mt-2 small text-secondary mb-0">
+            <li>Đóng góp quốc tế</li>
+            <li>Vai trò tại các diễn đàn</li>
+            <li>Hình ảnh tích cực</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Explorer -->
+   <!-- <section id="data" class="container py-4">
+    <div class="p-4 bg-white border rounded-4 shadow-soft">
+      <div class="text-center">
+        <i class="bi bi-graph-up-arrow display-4 text-muted"></i>
+        <h3 class="h5 mt-3">Kho dữ liệu</h3>
+        <p class="text-secondary">Phần này sẽ được sử dụng để hiển thị dữ liệu và biểu đồ trong file khác</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- Timeline -->
+  <section id="timeline" class="container py-4">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h2 class="h5 fw-semibold me-auto mb-0">Timeline 1976–2018</h2>
+      <div class="input-group" style="max-width: 260px;">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input id="q2" class="form-control" placeholder="Lọc sự kiện…" />
+      </div>
+      <select id="periodSelect" class="form-select" style="max-width: 240px;">
+        <option value="all">1976–2018</option>
+        <option value="pre">1976–1986</option>
+        <option value="doi">1986–1995</option>
+        <option value="int">1995–2018</option>
+      </select>
+    </div>
+
+    <div id="tl" class="row g-3"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-top py-4 small text-secondary">
+    <div class="container d-grid d-md-flex gap-3 justify-content-between">
+      <div>
+        <div class="fw-semibold text-dark">CC10Đ</div>
+        Phiên bản giao diện cho giai đoạn 1976–2018.
+      </div>
+      <div>
+        <div class="fw-semibold text-dark">Mục lục nhanh</div>
+        <ul class="list-unstyled mb-0">
+          <li>• Tổng quan</li>
+          <li>• Kho dữ liệu</li>
+          <li>• Timeline</li>
+        </ul>
+      </div>
+      <div>
+        <div class="fw-semibold text-dark">Ghi chú</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Modal -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="videoModalLabel">Video TBT_NPT</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="ratio ratio-16x9">
+            <!-- Thay thế src bằng đường dẫn video của bạn -->
+            <video id="videoPlayer" controls>
+              <source src="assets/TBT.mp4" type="video/mp4">
+              <!-- <source src="your-video-file.webm" type="video/webm"> -->
+              Trình duyệt của bạn không hỗ trợ video.
+            </video>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: Bootstrap + Page Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ===== Timeline data =====
+    const milestones = [
+      { year: 1976, title: 'Thống nhất đất nước', type: 'politics', desc: 'Cộng hòa XHCN Việt Nam; khởi đầu giai đoạn khôi phục và xây dựng.', href: '1976/1976.html' },
+      { year: 1979, title: 'Chiến tranh biên giới Tây Nam', type: 'politics', desc: 'Bảo vệ biên giới Tây Nam, đánh bại chế độ diệt chủng Pol Pot.', href: '1979/1979.html' },
+      { year: 1986, title: 'Đổi mới', type: 'economy', desc: 'Chuyển đổi cơ chế quản lý kinh tế, mở cửa hội nhập.', href: '1986/1986.html' },
+      { year: '1994-1995', title: 'Bước ngoặt hội nhập quốc tế', type: 'diplomacy', desc: 'Mở ra thời kỳ hội nhập sâu rộng.', href:'1994-1995/1994-1995.html' },
+      { year: 2000, title: 'Hiệp định Thương mại Việt–Mỹ (BTA)', type: 'diplomacy', desc: 'Bước ngoặt thúc đẩy xuất khẩu và cải cách thể chế.', href:'2000/2000.html' },
+      { year: 2007, title: 'Gia nhập WTO', type: 'diplomacy', desc: 'Khẳng định vị thế trong hệ thống thương mại toàn cầu.', href:'2007/2007.html' },
+      { year: 2012, title: 'Giọt nước mắt rơi vào lịch sử', type: 'politics', desc: 'Khởi đầu cho quá trình tái lập và củng cố thẩm quyền tuyệt đối của Đảng', href:'2012/2012.html' },
+      { year: 2014, title: 'Ký FTA thế hệ mới', type: 'diplomacy', desc: 'Đa phương hóa, đa dạng hóa quan hệ kinh tế.', href:'2014/2014.html' },
+      { year: 2015, title: 'Năm của những kỷ niệm & bước ngoặt', type: 'economy', desc: 'Gắn kết sâu hơn vào chuỗi giá trị khu vực.', href:'2015/2015.html' },
+      { year: 2018, title: 'CPTPP có hiệu lực', type: 'diplomacy', desc: 'Mở rộng thị trường xuất khẩu, chuẩn mực cao.', href:'2018/2018.html' }
+    ];
+
+    // ===== Search sync (navbar & timeline inputs) =====
+    const q1 = document.getElementById('q1');
+    const q2 = document.getElementById('q2');
+    q1.addEventListener('input', () => { q2.value = q1.value; renderTimeline(); });
+    q2.addEventListener('input', () => { q1.value = q2.value; renderTimeline(); });
+
+    // ===== Timeline rendering =====
+    const tl = document.getElementById('tl');
+    const select = document.getElementById('periodSelect');
+    select.addEventListener('change', renderTimeline);
+
+    function inRange(year){
+      // Xử lý cả năm đơn lẻ và khoảng năm (ví dụ: 1994-1995)
+      let yearValue = year;
+      if (typeof year === 'string' && year.includes('-')) {
+        yearValue = parseInt(year.split('-')[0]); // Lấy năm đầu tiên của khoảng
+      }
+      
+      switch(select.value){
+        case 'pre': return yearValue >= 1976 && yearValue <= 1986;
+        case 'doi': return yearValue >= 1986 && yearValue <= 1995;
+        case 'int': return yearValue >= 1995 && yearValue <= 2018;
+        default: return yearValue >= 1976 && yearValue <= 2018;
+      }
+    }
+    function typeBadge(type){
+      const map = { economy:'badge-economy', diplomacy:'badge-diplomacy', politics:'badge-politics', society:'badge-society' };
+      return `<span class="badge ${map[type]||'text-bg-light'} text-capitalize">${type}</span>`;
+    }
+    function renderTimeline(){
+      const q = (q2.value||'').toLowerCase();
+      tl.innerHTML = '';
+      milestones
+        .filter(m => inRange(m.year))
+        .filter(m => (m.title + ' ' + m.desc).toLowerCase().includes(q))
+        .sort((a,b)=> {
+          // Xử lý sắp xếp cho cả năm đơn lẻ và khoảng năm
+          let yearA = a.year;
+          let yearB = b.year;
+          
+          if (typeof yearA === 'string' && yearA.includes('-')) {
+            yearA = parseInt(yearA.split('-')[0]);
+          }
+          if (typeof yearB === 'string' && yearB.includes('-')) {
+            yearB = parseInt(yearB.split('-')[0]);
+          }
+          
+          return yearA - yearB;
+        })
+        .forEach(m => {
+          const col = document.createElement('div');
+          col.className = 'col-12';
+          
+          // Tạo title với link nếu có href
+          const titleElement = m.href 
+            ? `<h3 class="h6 m-0"><a href="${m.href}" class="text-decoration-none text-dark">${m.title}</a></h3>`
+            : `<h3 class="h6 m-0">${m.title}</h3>`;
+          
+          col.innerHTML = `
+            <div class="p-3 bg-white border rounded-4 d-flex gap-3 align-items-start">
+              <div class="timeline-dot mt-1"></div>
+              <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <div class="badge text-bg-light">${m.year}</div>
+                  ${titleElement}
+                  ${typeBadge(m.type)}
+                </div>
+                <p class="mb-0 text-secondary small mt-1">${m.desc}</p>
+              </div>
+            </div>`;
+          tl.appendChild(col);
+        });
+      if(!tl.children.length){
+        tl.innerHTML = '<div class="text-secondary small">Không có sự kiện khớp bộ lọc.</div>';
+      }
+    }
+    renderTimeline();
+
+    // ===== Video Modal Handling =====
+    document.addEventListener("DOMContentLoaded", function () {
+      const videoModal = document.getElementById('videoModal');
+      const videoPlayer = document.getElementById('videoPlayer');
+
+      // Khi modal đóng hẳn
+    videoModal.addEventListener('hidden.bs.modal', function () {
+      if (videoPlayer) {
+        videoPlayer.pause();
+        videoPlayer.currentTime = 0;
+        videoPlayer.src = videoPlayer.src; // reset source => chắc chắn về đầu
+      }
+      });
+    });
+  </script>
+</body>
+</html>

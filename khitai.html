@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khí tài 3D | CC10Đ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body{ background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .card-3d{ border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.06); overflow:hidden; }
+    .viewer{ width:100%; height:600px; border:0; }
+    .grid-gap{ gap: 1.25rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg nav-blur border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html"><i class="bi bi-globe2 me-2"></i>CC10Đ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Bảng số liệu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#timeline">Timeline</a></li>
+          <li class="nav-item"><a class="nav-link active" href="khitai.html">Khí tài</a></li>
+        </ul>
+        <form class="d-none d-md-flex" role="search">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input id="q1" class="form-control" type="search" placeholder="Tìm mốc, chỉ số…" />
+          </div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container py-4">
+    <h1 class="h3 fw-bold mb-3">Bộ sưu tập Khí tài (3D)</h1>
+    <p class="text-secondary mb-0">Tổng hợp các mô hình 3D trong thư mục VKKT. Nhấn vào mỗi thẻ để mở xem toàn màn hình.</p>
+  </header>
+
+  <main class="container pb-5">
+    <!-- ĐÃ CHỈNH: luôn 1 cột trên mobile, 2 cột từ md trở lên -->
+    <div class="row row-cols-2 row-cols-md-2 grid-gap">
+      <!-- Cards auto-built from list below -->
+    </div>
+  </main>
+
+  <!-- Embedded 3D item templates (inlined from VKKT/*.html) -->
+  <template id="tpl-9m14">
+<div style="text-align:center;">
+  <!-- Model 9M14 Malyutka -->
+  <iframe title="9M14 Malyutka (AT-3 Sagger)"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/64958694afca4b9b8a79058197e4d4a2/embed">
+  </iframe>
+
+  <h2>🚀 9M14 Malyutka (AT-3 Sagger)</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Đầu thập niên 1960, biên chế 1963 – ATGM thế hệ đầu tiên của Liên Xô.</li>
+    <li><b>Đạn/Hệ dẫn:</b> SACLOS bán tự động (thời kỳ đầu điều khiển thủ công bằng cần), truyền lệnh qua dây.</li>
+    <li><b>Tầm bắn hiệu quả:</b> 500 – 3.000 m.</li>
+    <li><b>Đầu nổ:</b> HEAT 2,6 kg, xuyên ~400 mm giáp đồng chất.</li>
+    <li><b>Triển khai:</b> Bệ phóng mặt đất, BMP-1, trực thăng.</li>
+    <li><b>Ưu điểm:</b> Rẻ, dễ sản xuất, từng là nỗi lo lớn cho xe tăng NATO.</li>
+    <li><b>Nhược điểm:</b> Bay chậm (~120 m/s), dễ bị phát hiện, cần kỹ năng cao.</li>
+    <li><b>Ý nghĩa chiến lược:</b> ATGM phổ biến nhất Chiến tranh Lạnh, tham chiến ở Trung Đông, Việt Nam, Afghanistan… và vẫn còn được dùng đến nay.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-ags17">
+<div style="text-align:center;">
+  <!-- Model AGS-17 Plamya -->
+  <iframe title="AGS-17 Plamya"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/c959ec063cc6484c9ac39bd86f7b9ebb/embed">
+  </iframe>
+
+  <h2>AGS-17</h2>
+  <p>
+    <b>AGS-17 "Plamya"</b> là súng phóng lựu tự động do Liên Xô phát triển từ cuối thập niên 1960, 
+    chính thức đưa vào sử dụng năm 1971. Nó sử dụng đạn lựu 30mm từ băng tròn 29 viên, 
+    có thể lắp trên giá ba chân hoặc gắn trên xe cơ giới, cung cấp hỏa lực yểm trợ mạnh mẽ 
+    cho bộ binh ở cự ly 800–1.700m.
+  </p>
+
+  <h3>🔑 Đặc điểm chính AGS-17</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Quốc gia:</b> Liên Xô.</li>
+    <li><b>Cỡ đạn:</b> 30 mm (băng tròn 29 viên).</li>
+    <li><b>Tầm bắn hiệu quả:</b> 800–1.700 m.</li>
+    <li><b>Lắp đặt:</b> giá ba chân, xe cơ giới.</li>
+    <li><b>Chức năng:</b> yểm trợ hỏa lực, diệt bộ binh sau công sự.</li>
+  </ul>
+
+  <h3>⚙️ AGS-30 – Phiên bản nâng cấp</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> cuối thập niên 1990 tại Nga.</li>
+    <li><b>Trọng lượng:</b> chỉ ~16 kg → cơ động hơn AGS-17.</li>
+    <li><b>Tầm bắn xa:</b> nâng lên tới 2.100 m.</li>
+    <li><b>Cải tiến:</b> hệ thống khóa nòng và giảm giật giúp bắn chính xác, ổn định hơn.</li>
+    <li><b>Tính năng:</b> phù hợp cho chiến tranh bộ binh cơ động cao.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-cz-scorpion">
+<div style="text-align:center;">
+  <!-- Model CZ Scorpion Evo 3 - S1 Pistol -->
+  <iframe title="CZ Scorpion Evo 3 S1 Pistol"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/ba8cef50b18c4c14b43719e2c859b8a0/embed">
+  </iframe>
+
+  <!-- Model CZ Scorpion Evo 3 - S1 -->
+  <iframe title="CZ Scorpion Evo 3 S1"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/fc8f5444abd54c37ae672c12b08a0560/embed">
+  </iframe>
+
+  <h2>CZ Scorpion Evo 3</h2>
+  <p>
+    <b>CZ Scorpion Evo 3</b> là súng tiểu liên (submachine gun – SMG) hiện đại do 
+    <b>Česká zbrojovka Uherský Brod (CZ, Cộng hòa Séc)</b> phát triển, ra mắt chính thức năm 2009.  
+    Đây là một trong những mẫu SMG gọn nhẹ, đáng tin cậy, được nhiều lực lượng cảnh sát và quân đội trên thế giới sử dụng.
+  </p>
+
+  <h3>🔑 Đặc điểm chính</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Nguồn gốc:</b> Cộng hòa Séc.</li>
+    <li><b>Loại:</b> Súng tiểu liên (SMG).</li>
+    <li><b>Cỡ đạn:</b> 9×19 mm Parabellum (chuẩn NATO).</li>
+    <li><b>Dung lượng băng đạn:</b> 20, 30 hoặc 50 viên (polymer trong suốt).</li>
+    <li><b>Kích thước:</b> 410 mm (gập báng) – 670 mm (mở báng).</li>
+    <li><b>Trọng lượng:</b> ~2,7 kg (rất nhẹ).</li>
+    <li><b>Cơ chế:</b> blowback (khóa nòng mở), chế độ semi / full auto / 3 viên.</li>
+    <li><b>Tốc độ bắn:</b> ~1.150 viên/phút.</li>
+    <li><b>Tầm bắn hiệu quả:</b> ~250 m.</li>
+  </ul>
+
+  <h3>⚙️ Thiết kế nổi bật</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Polymer nhẹ:</b> giảm trọng lượng, dễ sản xuất.</li>
+    <li><b>Báng gập/kéo dài:</b> linh hoạt cho CQB và chiến đấu đô thị.</li>
+    <li><b>Ray Picatinny:</b> lắp phụ kiện (ống ngắm, đèn pin, laser).</li>
+    <li><b>Ergonomics hiện đại:</b> nút an toàn và chọn chế độ bắn thuận cả hai tay.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-fn-minimi">
+<div style="text-align:center;">
+  <!-- Model FN Minimi Mk3 -->
+  <iframe title="FN Minimi Mk3"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/e287cec85c154bda99cfb29ff422305d/embed">
+  </iframe>
+
+  <h2>FN Minimi Mk3</h2>
+  <p>
+    <b>FN Minimi Mk3</b> là phiên bản nâng cấp hiện đại của súng máy hạng nhẹ nổi tiếng 
+    do <b>FN Herstal</b> (Bỉ) phát triển.  
+    Được thiết kế để tăng tính linh hoạt, độ bền và khả năng tùy biến, Mk3 hiện đang được sử dụng rộng rãi 
+    trong quân đội nhiều quốc gia thành viên NATO và các lực lượng đặc nhiệm.
+  </p>
+
+  <h3>🔑 Đặc điểm chính</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Nguồn gốc:</b> Bỉ (FN Herstal).</li>
+    <li><b>Loại:</b> Súng máy hạng nhẹ (Light Machine Gun – LMG).</li>
+    <li><b>Cỡ đạn:</b> 5.56×45 mm NATO hoặc 7.62×51 mm NATO (tùy phiên bản).</li>
+    <li><b>Nạp đạn:</b> băng đạn 100–200 viên, hoặc hộp tiếp đạn chuẩn NATO.</li>
+    <li><b>Tốc độ bắn:</b> ~750–1.000 viên/phút.</li>
+    <li><b>Tầm bắn hiệu quả:</b> 
+      <ul>
+        <li>5.56 mm: ~800 m</li>
+        <li>7.62 mm: ~1.000 m</li>
+      </ul>
+    </li>
+    <li><b>Trọng lượng:</b> 7,1 – 8,4 kg (tùy cấu hình).</li>
+  </ul>
+
+  <h3>⚙️ Nâng cấp của phiên bản Mk3</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Thiết kế module:</b> dễ thay đổi cấu hình (báng, tay cầm, nòng...).</li>
+    <li><b>Báng súng gập & chỉnh độ dài:</b> phù hợp cho binh sĩ mặc áo giáp.</li>
+    <li><b>Ray Picatinny 360°:</b> gắn ống ngắm quang học, laser, tay cầm trước.</li>
+    <li><b>Cải tiến hệ thống nòng:</b> tăng độ bền khi bắn nhiều.</li>
+    <li><b>Tùy chọn 2 loại đạn:</b> 5.56 hoặc 7.62 mm → linh hoạt cho chiến trường hiện đại.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-fnc">
+<div style="text-align:center;">
+  <!-- Model AK5C -->
+  <iframe title="AK5C Aimpoint CS"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/5cdba2b9f3254c78866a820aea4fa8d0/embed">
+  </iframe>
+  <!-- Model FN FNC -->
+  <iframe title="FN FNC"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/aea35ab85ac74dbfbeb6e5be27a7dadd/embed">
+  </iframe>
+
+  <h2>FN FNC / AK5C</h2>
+  <p>
+    <b>FN FNC</b> (Fabrique Nationale Carabine) là súng trường tấn công do hãng 
+    <b>FN Herstal</b> (Bỉ) phát triển, chính thức đưa vào sản xuất từ cuối thập niên 1970.  
+    Trên nền tảng FNC, Thụy Điển đã phát triển biến thể <b>AK5</b> (và sau đó là AK5C hiện đại hóa).  
+  </p>
+
+  <h3>🔑 Đặc điểm chính</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Nguồn gốc:</b> Bỉ, do FN Herstal sản xuất.</li>
+    <li><b>Cỡ đạn:</b> 5,56×45 mm NATO, băng đạn chuẩn STANAG 30 viên.</li>
+    <li><b>Cấu tạo:</b> cơ chế trích khí kiểu AK cải tiến, khóa nòng xoay → độ tin cậy cao.</li>
+    <li><b>Ảnh hưởng thiết kế:</b> kết hợp từ FN CAL và Kalashnikov.</li>
+    <li><b>Chiều dài:</b> ~997 mm (nòng 449 mm).</li>
+    <li><b>Trọng lượng:</b> ~3,6 kg (không đạn).</li>
+    <li><b>Tốc độ bắn:</b> ~625–700 viên/phút.</li>
+    <li><b>Tầm bắn hiệu quả:</b> ~400 m.</li>
+    <li><b>Thiết kế:</b> có báng gập hoặc báng cố định, ray gắn kính ngắm cơ bản.</li>
+    <li><b>Phiên bản carbine:</b> nòng ngắn 363 mm (gọn nhẹ hơn).</li>
+  </ul>
+
+  <h3>🌍 Triển khai thực tế</h3>
+  <p>
+    FN FNC được biên chế tại quân đội Bỉ, Indonesia, Nigeria…  
+    Biến thể <b>AK5/AK5C</b> được sử dụng rộng rãi trong Lực lượng Vũ trang Thụy Điển 
+    và đã trải qua nhiều nâng cấp (ray Picatinny, kính ngắm Aimpoint, phụ kiện hiện đại).
+  </p>
+</div>
+  </template>
+
+  <template id="tpl-galil-ace">
+<div style="text-align:center;">
+  <!-- Model Galil ACE 1 -->
+  <iframe title="Galil ACE"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/5471bfc3d66a402f8eb4fda52b62a2df/embed">
+  </iframe>
+  <!-- Model Galil ACE 2 -->
+  <iframe title="Galil ACE 23"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/1f1f378591b14f09a31687359258a876/embed">
+  </iframe>
+  <h2>Galil ACE</h2>
+  <p>
+    Galil ACE là dòng súng trường tấn công hiện đại do hãng 
+    <b>Israel Weapon Industries (IWI)</b> phát triển, kế thừa từ súng Galil nổi tiếng. 
+    Nó được thiết kế để cạnh tranh trực tiếp với các dòng AK, M16/M4 và hiện đã xuất khẩu rộng rãi.
+  </p>
+
+  <h3>🔑 Đặc điểm chính</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Nguồn gốc:</b> Israel, đầu những năm 2000.</li>
+    <li><b>Cỡ đạn:</b> 5,56×45mm NATO, 7,62×39mm, 7,62×51mm NATO.</li>
+    <li><b>Cấu tạo:</b> cơ chế trích khí dài kiểu AK-47, độ tin cậy cao.</li>
+    <li><b>Thiết kế:</b> thân polymer nhẹ, ray Picatinny, báng gập/kéo dài.</li>
+    <li><b>Chiều dài nòng:</b> 210–460 mm (tùy biến thể).</li>
+    <li><b>Tốc độ bắn:</b> 650–750 viên/phút.</li>
+    <li><b>Độ tin cậy:</b> hoạt động tốt trong bùn, cát, môi trường ẩm ướt.</li>
+  </ul>
+
+  <h3>🌍 Triển khai thực tế</h3>
+  <p>
+    Trang bị tại Israel, Colombia, Chile, Peru, Ukraine, Việt Nam…  
+    Ở Việt Nam, biến thể Galil ACE 31/32 từng được nhập khẩu để thay thế AK, 
+    sau đó làm nền tảng phát triển dòng STV (STV-215, STV-380, STV-410) tại Nhà máy Z111.
+  </p>
+</div>
+  </template>
+
+  <template id="tpl-rpg29">
+<div style="text-align:center;">
+  <!-- Model RPG-29 Vampir -->
+  <iframe title="RPG-29 Vampir"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/51977eeff47e475c98e507ad3d083029/embed">
+  </iframe>
+
+  <h2>🔥 RPG-29 "Vampir"</h2>
+  <p>
+    <b>RPG-29 "Vampir"</b> và <b>RPG-30 "Kryuk"</b> là hai loại súng chống tăng vác vai 
+    do Liên Xô/Nga phát triển, với khả năng xuyên giáp mạnh mẽ, được thiết kế để đối phó 
+    các dòng xe tăng hiện đại.
+  </p>
+
+  <h3>🔑 RPG-29 "Vampir"</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Cuối thập niên 1980 (Liên Xô).</li>
+    <li><b>Đạn:</b> Rocket 105 mm, đầu nổ tandem (2 tầng) xuyên giáp phản ứng nổ (ERA).</li>
+    <li><b>Tầm bắn hiệu quả:</b> ~500 m.</li>
+    <li><b>Khả năng xuyên:</b> >750 mm giáp đồng chất sau ERA.</li>
+    <li><b>Đặc điểm:</b> hỏa lực rất mạnh, từng gây thiệt hại cho <b>M1 Abrams</b> (Mỹ) và <b>Merkava</b> (Israel).  
+        Tuy nhiên khá nặng và cồng kềnh (~11 kg).</li>
+  </ul>
+
+  <h3>⚡ RPG-30 "Kryuk"</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Đầu những năm 2000 (Nga).</li>
+    <li><b>Đạn:</b> Rocket 105 mm, thiết kế để vượt qua hệ thống phòng vệ chủ động (APS).</li>
+    <li><b>Cơ chế đặc biệt:</b> 
+      <ul>
+        <li>Bắn một quả mồi nhỏ trước → đánh lừa APS của xe tăng.</li>
+        <li>Ngay sau đó, quả đạn chính bay tới → xuyên thủng giáp.</li>
+      </ul>
+    </li>
+    <li><b>Tầm bắn hiệu quả:</b> ~200 m.</li>
+    <li><b>Đặc điểm:</b> nhẹ và gọn hơn RPG-29, tối ưu cho chiến trường hiện đại có công nghệ phòng vệ tiên tiến.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-stv380">
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<div class="viewer-container" style="width: 100%; max-width: 800px; margin: auto; text-align: center;">
+  <iframe id="api-frame"
+          style="width: 100%; height: 500px; border: none; border-radius: 10px;"
+          allow="autoplay; fullscreen; vr">
+  </iframe>
+  <div class="label" style="margin-top: 10px; font-weight: bold; font-size: 20px;">
+    STV-380
+  </div>
+  <div class="description" style="text-align: left; margin-top: 10px; font-size: 14px; line-height: 1.5;">
+    <p><strong>STV-380 (Súng Trường Việt Nam)</strong> là súng trường tấn công hiện đại do Việt Nam tự thiết kế và sản xuất tại Nhà máy Z111, dựa trên nền tảng Galil ACE. Súng dùng đạn <strong>7,62×39 mm</strong>, tương thích băng đạn AK, với nòng dài 380 mm.</p>
+    <ul>
+      <li><strong>Chiều dài:</strong> 900 mm (gập báng: 600 mm)</li>
+      <li><strong>Trọng lượng:</strong> ~3,6 kg (rỗng), ~4,1 kg (đầy đạn)</li>
+      <li><strong>Tốc độ bắn:</strong> 700–950 viên/phút</li>
+      <li><strong>Tầm hiệu quả:</strong> khoảng 300 m</li>
+      <li><strong>Tốc độ đầu đạn:</strong> 700–715 m/s</li>
+      <li><strong>Đặc điểm:</strong> Có ray Picatinny để gắn phụ kiện, báng gập linh hoạt.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const iframe = document.getElementById('api-frame');
+  const uid = '341603d98fed4b2bba8746914d9bc4ef'; // UID model STV-380
+  const client = new Sketchfab(iframe);
+
+  client.init(uid, {
+    success: function(api) {
+      api.start();
+      api.addEventListener('viewerready', function() {
+        console.log('Viewer STV-380 is ready!');
+      });
+    },
+    error: function() {
+      console.error('Viewer error');
+    }
+  });
+</script>
+  </template>
+
+  <template id="tpl-tar21">
+<div style="text-align:center;">
+  <!-- Model TAR-21 1 -->
+  <iframe title="Tavor TAR-21"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/2f2b25a0ca98436e853eb3425eab03e4/embed">
+  </iframe>
+  <!-- Model TAR-21 2 -->
+  <iframe title="Tavor TAR-21 ver2"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/42a4d3372edf45148e89a804b76a660c/embed">
+  </iframe>
+
+  <h2>Tavor TAR-21</h2>
+  <p>
+    <b>Tavor TAR-21</b> là súng trường tấn công bullpup hiện đại do 
+    <b>Israel Weapon Industries (IWI)</b> phát triển, được đưa vào biên chế 
+    <b>Lực lượng Phòng vệ Israel (IDF)</b> từ năm 2001.  
+    Đây là một trong những dòng súng bullpup nổi tiếng và được sử dụng rộng rãi trên thế giới.
+  </p>
+
+  <h3>🔑 Đặc điểm chính</h3>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Nguồn gốc:</b> Israel, phát triển cuối thập niên 1990, chính thức trang bị từ 2001.</li>
+    <li><b>Thiết kế bullpup:</b> hộp tiếp đạn và buồng đạn đặt phía sau cò súng → gọn nhẹ, dễ cơ động.</li>
+    <li><b>Cỡ đạn:</b> 5,56×45 mm NATO, băng đạn chuẩn STANAG 30 viên (giống M16/M4).</li>
+    <li><b>Chiều dài:</b> ~725 mm (nòng 460 mm).</li>
+    <li><b>Trọng lượng:</b> ~3,3 kg (không đạn).</li>
+    <li><b>Tốc độ bắn:</b> ~750–900 viên/phút.</li>
+    <li><b>Tầm bắn hiệu quả:</b> 400–500 m.</li>
+    <li><b>Trang bị sẵn:</b> kính ngắm quang học Meprolight, ray Picatinny để gắn phụ kiện.</li>
+    <li><b>Độ tin cậy:</b> thiết kế kín, hoạt động tốt trong điều kiện khắc nghiệt (bụi, cát, ẩm).</li>
+  </ul>
+
+  <h3>🌍 Triển khai thực tế</h3>
+  <p>
+    TAR-21 được sử dụng rộng rãi trong <b>IDF</b>, đồng thời xuất khẩu và biên chế 
+    tại nhiều quốc gia như Ấn Độ, Thái Lan, Colombia, Việt Nam…  
+    Ở Việt Nam, TAR-21 từng được thử nghiệm song song với Galil ACE trong một số đơn vị đặc nhiệm.
+  </p>
+</div>
+  </template>
+
+  <!-- New templates from VKKT additions -->
+  <template id="tpl-kilo">
+<div style="text-align:center;">
+  <!-- Model Kilo Class Submarine -->
+  <iframe title="Kilo Class Submarine"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/5ea1905b9895448fb54a93b0452a7775/embed">
+  </iframe>
+
+  <h2>🌊 Kilo Class Submarine – Tàu ngầm diesel-điện tấn công (SSK) Việt Nam</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Xuất xứ:</b> Nga</li>
+    <li><b>Loại:</b> Tàu ngầm diesel-điện tấn công (SSK)</li>
+    <li><b>Lượng choán nước:</b> ~3.000 tấn (nổi), ~4.000 tấn (ngầm)</li>
+    <li><b>Chiều dài:</b> ~72,6 m</li>
+    <li><b>Tốc độ:</b> ~10–12 hải lý/giờ trên mặt nước, ~20 hải lý/giờ khi lặn</li>
+    <li><b>Tầm hoạt động:</b> ~6.000 km</li>
+    <li><b>Sâu lặn tối đa:</b> ~300 m</li>
+    <li><b>Vũ khí:</b> Ngư lôi 533 mm; tên lửa hành trình chống hạm (từ ống phóng ngư lôi)</li>
+    <li><b>Đặc điểm:</b> Hoạt động gần bờ và ngoài khơi; yên lặng, khó phát hiện; thích hợp trinh sát và phòng thủ biển</li>
+    <li><b>Sử dụng tại Việt Nam:</b> Biên chế từ 2014–2016, gồm 6 chiếc; là tàu ngầm chiến lược trong phòng thủ biển đảo và bảo vệ vùng đặc quyền kinh tế</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-s300">
+<div style="text-align:center;">
+  <!-- Model S-300 -->
+  <iframe title="S-300 Russian Air Defense System"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/59382fb838134ac0a04783ca0b893a17/embed">
+  </iframe>
+
+  <h2>🛡️ S-300 – Hệ thống tên lửa phòng không tầm xa Liên Xô / Nga</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Xuất xứ:</b> Liên Xô / Nga</li>
+    <li><b>Loại:</b> Hệ thống tên lửa phòng không tầm xa, bảo vệ khu vực rộng lớn</li>
+    <li><b>Phi hành đoàn:</b> 3–6 người tùy phiên bản</li>
+    <li><b>Tầm bắn:</b> 75–400 km (tùy loại: S-300PS, S-300PMU, S-300V…)</li>
+    <li><b>Trần bắn:</b> 27–30 km</li>
+    <li><b>Tốc độ mục tiêu tiêu diệt:</b> Lên đến Mach 6</li>
+    <li><b>Vũ khí:</b> Tên lửa phòng không đất đối không (5V55, 48N6…)</li>
+    <li><b>Đặc điểm:</b> Đa mục tiêu, nhiều lớp; cơ động cao, dễ triển khai; phòng thủ tầm xa bảo vệ cơ sở quan trọng, thành phố, sân bay, căn cứ quân sự</li>
+    <li><b>Sử dụng tại Việt Nam:</b> Một số phiên bản được nhập khẩu để bảo vệ không phận và tăng cường phòng không chiến lược</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-l39">
+<div style="text-align:center;">
+  <!-- Model Aero L-39 Albatros -->
+  <iframe title="Aero L-39 Albatros"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/3c23373c170741e78626634c5fc438f4/embed">
+  </iframe>
+
+  <h2>✈️ Aero L-39 Albatros – Máy bay huấn luyện phản lực</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Xuất xứ:</b> Tiệp Khắc (Czechoslovakia)</li>
+    <li><b>Loại:</b> Máy bay huấn luyện phản lực, có thể tấn công nhẹ</li>
+    <li><b>Phi hành đoàn:</b> 2 người (phi công + huấn luyện viên)</li>
+    <li><b>Kích thước:</b> Dài 12,13 m, sải cánh 9,46 m, cao 3,91 m</li>
+    <li><b>Trọng lượng:</b> Rỗng ~3.800 kg, cất cánh tối đa ~5.700 kg</li>
+    <li><b>Động cơ:</b> 1 động cơ phản lực Ivchenko AI-25TL (~22 kN)</li>
+    <li><b>Tốc độ tối đa:</b> ~750 km/h</li>
+    <li><b>Trần bay:</b> ~11.500 m</li>
+    <li><b>Tầm bay:</b> ~1.100 km</li>
+    <li><b>Vũ khí:</b> Súng máy 23 mm, rocket, bom nhẹ</li>
+    <li><b>Đặc điểm:</b> Dễ điều khiển, ổn định, chi phí vận hành thấp; phổ biến cho huấn luyện phi công và tấn công nhẹ</li>
+    <li><b>Sử dụng tại Việt Nam:</b> Chủ yếu đào tạo phi công phản lực; một số được trang bị cho nhiệm vụ tấn công nhẹ hoặc hỗ trợ cường kích</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-su30mk2">
+<div style="text-align:center;">
+  <!-- Model Sukhoi Su-30MK2 -->
+  <iframe title="Sukhoi Su-30MK2 Multirole Fighter"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/2e5cf922778740cfa35dfb09dbdd7ea2/embed">
+  </iframe>
+
+  <h2>✈️ Sukhoi Su-30MK2 – Tiêm kích đa năng của Nga</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Cuối thập niên 1990, phát triển từ Su-30MKK bởi Sukhoi (Nga).</li>
+    <li><b>Nhiệm vụ:</b> Chiến đấu trên không và tấn công mặt đất; hỗ trợ hỏa lực hạm đội, bảo vệ không phận.</li>
+    <li><b>Động cơ:</b> 2 x AL-31FP, lực đẩy ~12.500 kg mỗi động cơ (sau đốt tăng lực ~17.300 kg).</li>
+    <li><b>Tốc độ tối đa:</b> ~2.120 km/h (Mach 2).</li>
+    <li><b>Tầm hoạt động:</b> ~3.000 km, có thể tiếp dầu trên không.</li>
+    <li><b>Vũ khí:</b> Súng máy 30 mm GSh-30-1; bom thông minh, rocket, tên lửa chống hạm Kh-31/Kh-35; tên lửa không đối không R-27, R-73, R-77; tải trọng tối đa ~8 tấn trên 12 giá treo.</li>
+    <li><b>Hệ thống điện tử:</b> Radar N001VEP hoặc N011M, hệ thống định vị quán tính, hệ thống đối phó điện tử.</li>
+    <li><b>Ưu điểm chiến lược:</b> Cơ động cao, tấn công đa nhiệm; triển khai chống hạm, phòng không, hỗ trợ bộ binh; Việt Nam sử dụng để bảo vệ vùng trời và tăng cường sức mạnh không quân chiến lược.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-maz537">
+<div style="text-align:center;">
+  <!-- Model MAZ-537 -->
+  <iframe title="MAZ-537 Heavy Transport Vehicle"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/050c1ebc44964c65a9217a0ffd8c3b13/embed">
+  </iframe>
+
+  <h2>🚚 MAZ-537 – Xe vận tải hạng nặng Liên Xô</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Phát triển cuối thập niên 1950, biên chế đầu thập niên 1960.</li>
+    <li><b>Trọng lượng / tải trọng:</b> ~25 tấn, kéo ~50–60 tấn trên đường nhựa, ~40 tấn trên địa hình xấu.</li>
+    <li><b>Động cơ:</b> Diesel V12, ~525–535 hp, tốc độ tối đa ~60 km/h.</li>
+    <li><b>Kích thước:</b> Dài ~9,8 m, rộng ~3 m, cao ~3,3 m.</li>
+    <li><b>Tính năng nổi bật:</b> Hệ dẫn động 8×8 cơ động trên nhiều địa hình; kết hợp rơ-moóc chuyên dụng để vận chuyển xe tăng, pháo tự hành hoặc thiết bị nặng; bền bỉ, bảo trì đơn giản.</li>
+    <li><b>Vai trò chiến lược:</b> Vận tải chiến lược và hậu cần cho xe tăng, pháo tự hành; hỗ trợ triển khai nhanh lực lượng cơ giới trong chiến tranh hiện đại.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-btr60">
+<div style="text-align:center;">
+  <!-- Model BTR-60 -->
+  <iframe title="BTR-60 Armoured Personnel Carrier"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/86ea7c5ef2224465bd366861ec57c586/embed">
+  </iframe>
+
+  <h2>🛡️ BTR-60 – Xe bọc thép chở quân (APC) Liên Xô</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Biên chế từ đầu thập niên 1960.</li>
+    <li><b>Trọng lượng / chở:</b> ~10,3 tấn, 2 kíp lái + 8 quân.</li>
+    <li><b>Động cơ:</b> 2 động cơ xăng tổng ~180 hp, tốc độ tối đa ~80 km/h, lội nước ~7 km/h.</li>
+    <li><b>Vũ khí chính:</b> Súng máy 14,5 mm KPVT (trên tháp xoay), súng máy đồng trục 7,62 mm; một số phiên bản có thể gắn tên lửa chống tăng hoặc súng phóng lựu.</li>
+    <li><b>Ưu điểm:</b> Cơ động cao, dễ bảo trì; bảo vệ binh sĩ khỏi đạn súng máy và mảnh đạn pháo; triển khai nhanh trong tác chiến bộ binh cơ giới.</li>
+    <li><b>Nhược điểm:</b> Giáp mỏng, hạn chế chống tăng và pháo lớn; khả năng cơ động trên địa hình cực khó hoặc băng sông hạn chế nếu không chuẩn bị.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-bmp2">
+<div style="text-align:center;">
+  <!-- Model BMP-2 -->
+  <iframe title="BMP-2 Infantry Fighting Vehicle"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/a843e922897c499ca53e718235b3875a/embed">
+  </iframe>
+    <!-- Model 9M113 Konkurs -->
+  <iframe title="9M113 Konkurs (AT-5 Spandrel)"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/9084e686dd424c49a6ba1f5917d487a1/embed">
+  </iframe>
+
+  <h2>🛡️ BMP-2 – Xe chiến đấu bộ binh cơ giới Liên Xô</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Biên chế từ 1980.</li>
+    <li><b>Trọng lượng / chở:</b> ~14,3 tấn, 7 người.</li>
+    <li><b>Động cơ:</b> Diesel 300–330 hp, tốc độ tối đa ~65 km/h, lội nước ~7 km/h.</li>
+    <li><b>Vũ khí chính:</b> Súng máy 30 mm 2A42, súng đồng trục 7,62 mm, có thể gắn tên lửa 9M113 Konkurs.</li>
+    <li><b>Ưu điểm:</b> Cơ động, hỗ trợ hỏa lực, bảo vệ binh sĩ; kết hợp 9M113 có thể tiêu diệt xe tăng đối phương.</li>
+  </ul>
+
+  <h2>🚀 9M113 Konkurs (AT-5 Spandrel)</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Thập niên 1970, Liên Xô.</li>
+    <li><b>Hệ dẫn:</b> SACLOS bán tự động.</li>
+    <li><b>Tầm bắn hiệu quả:</b> 70 – 4.000 m.</li>
+    <li><b>Đầu đạn:</b> HEAT, xuyên ~600 mm giáp đồng chất.</li>
+    <li><b>Ưu điểm:</b> Tăng sức mạnh chống tăng cho bộ binh cơ giới, bảo vệ xạ thủ trong xe.</li>
+    <li><b>Nhược điểm:</b> Bay chậm, cần xạ thủ huấn luyện tốt.</li>
+  </ul>
+</div>
+  </template>
+
+  <template id="tpl-t90">
+<div style="text-align:center;">
+  <!-- Model T-90 -->
+  <iframe title="T-90 Main Battle Tank"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/9bb8af8876a6478aa92089eff058d4db/embed">
+  </iframe>
+    <!-- Model T-90S -->
+  <iframe title="T-90S Export Tank"
+    frameborder="0"
+    allowfullscreen
+    mozallowfullscreen="true"
+    webkitallowfullscreen="true"
+    allow="autoplay; fullscreen; xr-spatial-tracking"
+    xr-spatial-tracking
+    execution-while-out-of-viewport
+    execution-while-not-rendered
+    web-share
+    width="640"
+    height="480"
+    src="https://sketchfab.com/models/566226e37f8148e78f1b4a03c812b754/embed">
+  </iframe>
+
+  <h2>🛡️ T-90 – Xe tăng chiến đấu chủ lực (MBT) của Nga</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Đầu thập niên 1990, dựa trên T-72B với nhiều cải tiến hiện đại.</li>
+    <li><b>Nhiệm vụ:</b> MBT – kết hợp hỏa lực mạnh, giáp tốt, cơ động cao.</li>
+    <li><b>Vũ khí chính:</b> Súng nòng trơn 125 mm 2A46M, có thể bắn đạn HEAT/APFSDS và tên lửa chống tăng 9M119 Refleks.</li>
+    <li><b>Vũ khí phụ:</b> 1 x súng máy đồng trục 7,62 mm PKT; 1 x súng máy 12,7 mm NSVT trên nóc tháp.</li>
+    <li><b>Giáp:</b> Composite kết hợp ERA Kontakt-5.</li>
+    <li><b>Động cơ:</b> Diesel V-92S2, ~1.000 hp.</li>
+    <li><b>Tầm hoạt động / tốc độ:</b> ~550 km, tối đa 60 km/h.</li>
+    <li><b>Trang bị bổ sung:</b> Hệ thống điều khiển hỏa lực Shtora-1, quang học hiện đại.</li>
+  </ul>
+
+  <h2>🌐 T-90S – Phiên bản xuất khẩu</h2>
+  <ul style="text-align:left; display:inline-block;">
+    <li><b>Ra đời:</b> Dựa trên T-90, tối ưu hóa cho xuất khẩu.</li>
+    <li><b>Khác biệt chính:</b> Giảm bớt một số thiết bị phòng thủ chủ động, ERA Kontakt-5 hoặc Relikt tùy hợp đồng khách hàng.</li>
+    <li><b>Vũ khí chính / phụ:</b> Giữ súng 125 mm và khả năng bắn tên lửa 9M119, cơ động như T-90.</li>
+    <li><b>Triển khai quốc tế:</b> Bán cho Ấn Độ, Algeria, Azerbaijan, Việt Nam…</li>
+    <li><b>Giá tham khảo:</b> ~2,5 – 3,5 triệu USD (tùy cấu hình).</li>
+    <li><b>Việt Nam:</b> 64 xe T-90S/SK mua năm 2017, tổng ~250 triệu USD, triển khai ở khu vực phía Bắc.</li>
+  </ul>
+</div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Danh sách các mô hình 3D (nội dung inlined từ template)
+    const items = [
+      { title: 'Kilo Class Submarine', tpl: 'tpl-kilo' },
+      { title: 'S-300', tpl: 'tpl-s300' },
+      { title: 'Aero L-39 Albatros', tpl: 'tpl-l39' },
+      { title: 'Sukhoi Su-30MK2', tpl: 'tpl-su30mk2' },
+      { title: 'MAZ-537', tpl: 'tpl-maz537' },
+      { title: 'BTR-60', tpl: 'tpl-btr60' },
+      { title: 'BMP-2', tpl: 'tpl-bmp2' },
+      { title: 'T-90', tpl: 'tpl-t90' },
+      { title: '9M14 Malyutka (AT-3 Sagger)', tpl: 'tpl-9m14' },
+      { title: 'AGS-17', tpl: 'tpl-ags17' },
+      { title: 'CZ Scorpion Evo 3', tpl: 'tpl-cz-scorpion' },
+      { title: 'FN Minimi Mk3', tpl: 'tpl-fn-minimi' },
+      { title: 'FNC', tpl: 'tpl-fnc' },
+      { title: 'Galil ACE', tpl: 'tpl-galil-ace' },
+      { title: 'RPG-29', tpl: 'tpl-rpg29' },
+      { title: 'STV-380', tpl: 'tpl-stv380' },
+      { title: 'TAR-21', tpl: 'tpl-tar21' },
+    ];
+
+    const grid = document.querySelector('.row.grid-gap');
+
+    items.forEach((it) => {
+      const col = document.createElement('div');
+      col.className = 'col';
+      col.innerHTML = `
+        <div class="card card-3d h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-box-seam"></i>
+              <h3 class="h6 m-0">${it.title}</h3>
+            </div>
+            <p class="text-secondary small mb-3">Mô hình 3D</p>
+            <div class="mb-3">
+              <iframe class="viewer"></iframe>
+            </div>
+            <div class="mt-auto d-flex gap-2">
+              <button class="btn btn-outline-secondary" data-action="open"><i class="bi bi-box-arrow-up-right me-2"></i>Mở tab mới</button>
+            </div>
+          </div>
+        </div>`;
+
+      const html = document.getElementById(it.tpl).innerHTML;
+      const btnOpen = col.querySelector('button[data-action="open"]');
+      const iframe = col.querySelector('iframe.viewer');
+
+      // Hiển thị trực tiếp bên trong thẻ
+      iframe.removeAttribute('src');
+      iframe.srcdoc = html;
+
+      // Mở tab mới bằng Blob URL
+      btnOpen.addEventListener('click', () => {
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      });
+
+      grid.appendChild(col);
+    });
+
+    // Không dùng modal; không cần dọn dẹp iframe toàn cục
+  </script>
+</body>
+</html>
